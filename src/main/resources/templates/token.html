@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Token JWT - Seguridad Ciudadana</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+<nav th:replace="~{fragments/navbar :: barra('token')}"></nav>
+
+<div class="container mt-4 mb-5">
+    <h2 class="mb-1">Inspector de Token JWT</h2>
+    <p class="text-muted mb-4">Autenticacion stateless mediante cookie HttpOnly y firma HMAC-SHA256.</p>
+
+    <div th:if="${inspeccion != null}">
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 p-3">
+                    <small class="text-muted">Usuario (sub)</small>
+                    <strong class="fs-5" th:text="${inspeccion.sujeto}">usuario</strong>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 p-3">
+                    <small class="text-muted">Rol</small>
+                    <strong class="fs-5" th:text="${inspeccion.rol}">ROL</strong>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 p-3">
+                    <small class="text-muted">Segundos restantes</small>
+                    <strong class="fs-5" th:text="${inspeccion.segundosRestantes}">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+                <h5>Token completo (Cookie HttpOnly / Bearer)</h5>
+                <pre class="bg-dark text-info p-3 rounded text-break mb-0" th:text="${inspeccion.tokenRaw}">token</pre>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h6>1. Cabecera</h6>
+                        <pre class="bg-light p-2 rounded small mb-0" th:text="${inspeccion.encabezadoJson}">{}</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h6>2. Contenido (Claims)</h6>
+                        <pre class="bg-light p-2 rounded small mb-0" th:text="${inspeccion.cargaJson}">{}</pre>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h6>3. Firma HMAC-SHA256</h6>
+                        <pre class="bg-light p-2 rounded small text-break mb-0" th:text="${inspeccion.firmaBase64Url}">firma</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

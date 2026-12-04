@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportar Incidencia - Seguridad Ciudadana</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+<nav th:replace="~{fragments/navbar :: barra('nuevo')}"></nav>
+
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0"><i class="bi bi-file-earmark-plus"></i> Reportar Incidencia / Accidente</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="@{/incidencias/guardar}" th:object="${incidencia}" method="post">
+                        <div class="mb-3">
+                            <label for="titulo" class="form-label fw-bold">Titulo:</label>
+                            <input type="text" id="titulo" th:field="*{titulo}" class="form-control" required
+                                   placeholder="Ej. Choque vehicular en avenida o robo al paso">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tipo" class="form-label fw-bold">Tipo de Incidencia:</label>
+                            <select id="tipo" th:field="*{tipo}" class="form-select" required>
+                                <option value="">Seleccione un tipo...</option>
+                                <option value="Accidente">Accidente (Urgente)</option>
+                                <option value="Emergencia">Emergencia (Urgente)</option>
+                                <option value="Robo">Robo (Urgente)</option>
+                                <option value="Asalto">Asalto (Urgente)</option>
+                                <option value="Alumbrado">Alumbrado</option>
+                                <option value="Convivencia">Convivencia</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ubicacion" class="form-label fw-bold">Ubicacion:</label>
+                            <input type="text" id="ubicacion" th:field="*{ubicacion}" class="form-control" required
+                                   placeholder="Ej. Av. Los Pinos cdra. 3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descripcion" class="form-label fw-bold">Descripcion:</label>
+                            <textarea id="descripcion" th:field="*{descripcion}" class="form-control" rows="4" required
+                                      placeholder="Detalles de lo sucedido para atencion inmediata..."></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between pt-2">
+                            <a th:href="@{/incidencias}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Cancelar</a>
+                            <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Enviar Reporte</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

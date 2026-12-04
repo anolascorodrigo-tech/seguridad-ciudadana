@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios y Roles - Seguridad Ciudadana</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+<nav th:replace="~{fragments/navbar :: barra('usuarios')}"></nav>
+
+<div class="container mt-4 mb-5">
+    <h2 class="mb-1">Usuarios y roles</h2>
+    <p class="text-muted mb-4">Matriz de permisos del sistema de Seguridad Ciudadana.</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4" th:each="r : ${roles}">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <span class="badge bg-dark mb-2" th:text="${r}">ROL</span>
+                    <h5 class="card-title" th:text="${r.etiqueta}">Rol</h5>
+                    <p class="card-text text-muted small mb-0" th:text="${r.permisos}">Permisos</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Roles y permisos: tabla de referencia</h5>
+            <small class="text-light">Un rol agrupa permisos; el usuario recibe los permisos asignados a su rol.</small>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center mb-0">
+                    <thead class="table-primary">
+                    <tr>
+                        <th class="text-start">Rol</th>
+                        <th>Ver incidencias</th>
+                        <th>Reportar incidencia</th>
+                        <th>Cambiar estado / gestionar</th>
+                        <th>Administrar usuarios y roles</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="text-start fw-bold">Visitante (sin sesión)</td>
+                        <td><span class="text-muted fw-semibold">No</span></td>
+                        <td><span class="text-muted fw-semibold">No</span></td>
+                        <td><span class="text-muted fw-semibold">No</span></td>
+                        <td><span class="text-muted fw-semibold">No</span></td>
+                    </tr>
+                    <tr>
+                        <td class="text-start fw-bold">USER (Ciudadano)</td>
+                        <td><span class="text-primary fw-bold">Sí</span> <small class="d-block text-muted">(Solo las suyas)</small></td>
+                        <td><span class="text-primary fw-bold">Sí</span></td>
+                        <td><span class="text-muted fw-semibold">No</span></td>
+                        <td><span class="text-muted fw-semibold">No</span></td>
+                    </tr>
+                    <tr>
+                        <td class="text-start fw-bold">OPERADOR</td>
+                        <td><span class="text-primary fw-bold">Sí</span> <small class="d-block text-muted">(Todas)</small></td>
+                        <td><span class="text-primary fw-bold">Sí</span></td>
+                        <td><span class="text-primary fw-bold">Sí</span></td>
+                        <td><span class="text-muted fw-semibold">No</span></td>
+                    </tr>
+                    <tr>
+                        <td class="text-start fw-bold">ADMIN</td>
+                        <td><span class="text-primary fw-bold">Sí</span> <small class="d-block text-muted">(Todas)</small></td>
+                        <td><span class="text-primary fw-bold">Sí</span></td>
+                        <td><span class="text-primary fw-bold">Sí</span></td>
+                        <td><span class="text-primary fw-bold">Sí</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                <tr>
+                    <th>Usuario</th>
+                    <th>Nombre</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${usuarios}">
+                    <td class="fw-bold" th:text="${u.username}">usuario</td>
+                    <td th:text="${u.nombre}">Nombre</td>
+                    <td><span class="badge bg-primary" th:text="${u.rol}">ROL</span></td>
+                    <td>
+                        <span class="badge" th:classappend="${u.activo} ? 'bg-success' : 'bg-danger'"
+                              th:text="${u.activo} ? 'Activo' : 'Inactivo'">Activo</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Incidencias - Seguridad Ciudadana</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+<nav th:replace="~{fragments/navbar :: barra('incidencias')}"></nav>
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div class="card text-white bg-primary shadow-sm border-0">
+            <div class="card-body py-2 px-3">
+                <span class="small text-uppercase fw-bold">Total Incidencias</span>
+                <h4 class="card-text fw-bold mb-0" th:text="${#lists.size(incidencias)}">0</h4>
+            </div>
+        </div>
+        <div class="d-flex gap-2" sec:authorize="hasAnyRole('USER','OPERADOR','ADMIN')">
+            <a class="btn btn-danger text-white px-3" th:href="@{/incidencias/nuevo(tipo='Accidente')}">
+                <i class="bi bi-car-front-fill"></i> Reportar Accidente
+            </a>
+            <a class="btn btn-primary text-white px-3" th:href="@{/incidencias/nuevo}">
+                <i class="bi bi-plus-circle"></i> Nueva Incidencia
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center">
+            <h4 class="mb-0 text-secondary"><i class="bi bi-table"></i> Listado de Registros</h4>
+            <span class="small text-muted">Accidente, Robo, Asalto y Emergencia se marcan como URGENTE</span>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Titulo</th>
+                        <th>Tipo</th>
+                        <th>Ubicacion</th>
+                        <th>Descripcion</th>
+                        <th>Fecha y Hora</th>
+                        <th class="text-center" sec:authorize="hasAnyRole('OPERADOR','ADMIN')">Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="incidencia : ${incidencias}"
+                        th:with="esUrgente=${incidencia.urgente}"
+                        th:classappend="${esUrgente} ? 'table-danger'">
+                        <td th:text="${incidencia.id}">1</td>
+                        <td>
+                            <span class="fw-bold" th:text="${incidencia.titulo}">Titulo</span>
+                            <span class="badge bg-danger ms-1" th:if="${esUrgente}">
+                                <i class="bi bi-exclamation-triangle-fill"></i> URGENTE
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${esUrgente} ? 'bg-danger' : 'bg-secondary'"
+                                  th:text="${incidencia.tipo}">Tipo</span>
+                        </td>
+                        <td th:text="${incidencia.ubicacion}">Ubicacion</td>
+                        <td th:text="${incidencia.descripcion}">Descripcion</td>
+                        <td th:text="${incidencia.fechaRegistro != null ? #temporals.format(incidencia.fechaRegistro, 'dd/MM/yyyy HH:mm') : '-'}">Fecha</td>
+                        <td class="text-center" sec:authorize="hasAnyRole('OPERADOR','ADMIN')">
+                            <form th:action="@{/incidencias/eliminar/{id}(id=${incidencia.id})}" method="post" class="d-inline"
+                                  onsubmit="return confirm('Estas seguro de eliminar esta incidencia?');">
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(incidencias)}">
+                        <td colspan="7" class="text-center text-muted py-4">No hay incidencias registradas actualmente.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
